@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 100px;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  }
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    margin: 20px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background-color: #ff6b81;
+    color: white;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #ff4757;
+  }
+</style>
+</head>
+<body>
+
+<h1 id="message">I have something to tell you...</h1>
+<button id="okBtn">Okay</button>
+
+<script>
+const message = document.getElementById('message');
+const okBtn = document.getElementById('okBtn');
+
+okBtn.addEventListener('click', () => {
+    message.textContent = "Will you be my Valentine?";
+    okBtn.style.display = 'none';
+
+    // Create Yes & No buttons
+    const yesBtn = document.createElement('button');
+    yesBtn.textContent = 'Yes';
+    document.body.appendChild(yesBtn);
+
+    const noBtn = document.createElement('button');
+    noBtn.textContent = 'No';
+    document.body.appendChild(noBtn);
+
+    yesBtn.addEventListener('click', () => {
+        message.textContent = "Yay! Let's fight together 💖";
+        yesBtn.remove();
+        noBtn.remove();
+    });
+
+    noBtn.addEventListener('click', () => {
+        message.textContent = "Please give me a chance, I will change everything ❤️";
+        yesBtn.remove();
+        noBtn.remove();
+
+        // Show final button to retry
+        const retryBtn = document.createElement('button');
+        retryBtn.textContent = "Okay, I will try";
+        document.body.appendChild(retryBtn);
+
+        retryBtn.addEventListener('click', () => {
+            message.textContent = "Will you be my Valentine?";
+            retryBtn.remove();
+            document.body.appendChild(yesBtn);
+            document.body.appendChild(noBtn);
+        });
+    });
+});
+</script>
+
+</body>
+</html>
